@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beach Luxury Hotel - Analytics Dashboard</title>
+
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M12 30 L12 20 L18 15 L24 20 L24 15 L30 20 L36 15 L36 30" fill="none" stroke="#c9a227" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="12" y1="30" x2="36" y2="30" stroke="#c9a227" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Beach Luxury</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#dashboard-top" class="nav-link active" data-view="dashboard">Dashboard</a>
+
+      <p class="nav-heading">Database Tables</p>
+      <a href="#" class="nav-link" data-table="departments">Departments</a>
+      <a href="#" class="nav-link" data-table="roomtypes">Room Types</a>
+      <a href="#" class="nav-link" data-table="amenities">Room Amenities</a>
+      <a href="#" class="nav-link" data-table="rooms">Rooms</a>
+      <a href="#" class="nav-link" data-table="guests">Guests</a>
+      <a href="#" class="nav-link" data-table="staff">Staff</a>
+      <a href="#" class="nav-link" data-table="shifts">Shifts</a>
+      <a href="#" class="nav-link" data-table="bookings">Bookings</a>
+      <a href="#" class="nav-link" data-table="payments">Payments</a>
+      <a href="#" class="nav-link" data-table="invoices">Invoices</a>
+      <a href="#" class="nav-link" data-table="services">Services</a>
+      <a href="#" class="nav-link" data-table="bookingservices">Booking Services</a>
+      <a href="#" class="nav-link" data-table="reviews">Reviews</a>
+      <a href="#" class="nav-link" data-table="maintenance">Maintenance Requests</a>
+      <a href="#" class="nav-link" data-table="discounts">Discounts &amp; Promotions</a>
+      <a href="#" class="nav-link" data-table="loyalty">Loyalty Program</a>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+
+    <header class="dashboard-header" id="dashboard-top">
+      <div class="header-inner">
+        <div class="brand">
+          <h1>Beach Luxury Hotel</h1>
+          <p>Analytics Dashboard &mdash; Karachi</p>
+        </div>
+        <div class="header-date" id="todayDate"></div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+
+      <section class="hero-banner">
+        <img src="images/hotel-pool.jpg" alt="Beach Luxury Hotel pool">
+        <div class="hero-caption">Beach Luxury Hotel &mdash; Poolside View</div>
+      </section>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-label">Total Revenue</span>
+          <span class="summary-value" id="statRevenue">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Bookings</span>
+          <span class="summary-value" id="statBookings">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Guests</span>
+          <span class="summary-value" id="statGuests">&mdash;</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Occupancy Rate</span>
+          <span class="summary-value" id="statOccupancy">&mdash;</span>
+        </div>
+      </section>
+
+      <h2 class="section-title">Analytics &amp; Charts</h2>
+      <section class="chart-grid">
+
+        <div class="chart-card">
+          <h2>Monthly Revenue</h2>
+          <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h2>Bookings by Room Type</h2>
+          <canvas id="roomTypeChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h2>Room Status</h2>
+          <canvas id="roomStatusChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h2>Booking Trend</h2>
+          <canvas id="bookingTrendChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h2>Staff by Department</h2>
+          <canvas id="staffChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h2>Top Services Used</h2>
+          <canvas id="servicesChart"></canvas>
+        </div>
+
+        <div class="chart-card chart-card-wide">
+          <div class="wide-card-inner">
+            <div class="wide-card-chart">
+              <h2>Loyalty Program Members</h2>
+              <canvas id="loyaltyChart"></canvas>
+            </div>
+            <div class="wide-card-stat">
+              <span class="summary-label">Average Guest Rating</span>
+              <span class="summary-value" id="statRating">&mdash;</span>
+              <span class="rating-out-of">out of 5</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <h2 class="section-title">Database Tables</h2>
+      <section class="data-explorer" id="dataExplorer">
+        <div class="data-explorer-header">
+          <div>
+            <h2 id="dataExplorerTitle">Select a table from the sidebar</h2>
+            <span id="dataExplorerCount"></span>
+          </div>
+          <button type="button" class="btn-add-new" id="addNewBtn" style="display:none;">+ Add New</button>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="dataTable">
+            <thead><tr id="dataTableHead"></tr></thead>
+            <tbody id="dataTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="modal-overlay" id="formModalOverlay">
+        <div class="modal-box">
+          <div class="modal-header">
+            <h3 id="formModalTitle">Add Record</h3>
+            <button type="button" class="modal-close" id="formModalClose">&times;</button>
+          </div>
+          <form id="recordForm">
+            <div id="formFields"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn-cancel" id="cancelFormBtn">Cancel</button>
+              <button type="submit" class="btn-save">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
