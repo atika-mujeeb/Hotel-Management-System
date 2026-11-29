@@ -15,6 +15,7 @@ A full-stack Hotel Management System built as a DBMS course project. It provides
 ## Project Structure
 ```
 backend/    Express server, routes, DB connection
+database/   PostgreSQL schema (schema.sql)
 frontend/   Dashboard (served by the backend)
 docs/       ERD, class diagram, project report, screenshots
 ```
@@ -39,23 +40,24 @@ docs/       ERD, class diagram, project report, screenshots
 ## Getting Started
 1. Clone the repo
    ```bash
-   git clone https://github.com/<your-username>/Hotel-Management-System.git
+   git clone https://github.com/atika-mujeeb/Hotel-Management-System.git
    cd Hotel-Management-System/backend
    ```
 2. Install dependencies
    ```bash
    npm install
    ```
-3. Create a `.env` file (copy from `.env.example`) and add your PostgreSQL connection string
+3. Create the database tables by running `database/schema.sql` on your PostgreSQL / Neon database (Neon: SQL Editor → paste the file → Run)
+4. Create a `.env` file (copy from `.env.example`) and add your PostgreSQL connection string
    ```
    DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
    PORT=5000
    ```
-4. Start the server
+5. Start the server
    ```bash
    npm start
    ```
-5. Open http://localhost:5000
+6. Open http://localhost:5000
 
 ## API Overview
 Base URL: `http://localhost:5000/api`
